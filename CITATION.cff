@@ -1,10 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this benchmark, please cite it as below."
-title: "One discrete update law compared with fourteen separate reference computations: a numerical benchmark"
+title: "One discrete update law compared with thirteen separate reference computations: a numerical benchmark"
 type: software
 authors:
   - family-names: Lahtee
     given-names: Yaoharee
     orcid: "https://orcid.org/0009-0005-3861-0626"
 license: MIT
+version: "1.0.0"
+repository-code: "https://github.com/morrocwi/one-update-law"
 date-released: "2026-11-29"
