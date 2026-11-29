@@ -5,6 +5,8 @@ One explicit update law, time-stepped in plain numpy, is compared with 13 refere
 limits it is only compared with (measured gaps). Numerical benchmark
 only; no physical claim. Paper: `one_update_law.pdf`.
 
+Technical supplement: [Appendix A — separation of finite-tick, operator and reference residuals](TECHNICAL_APPENDIX_A.md). It gives the exact finite-recurrence dispersion relation and signed residual accounting for all nine gap rows, including indexed trap-level and local-tick diagnostics. This is not experimental validation and does not change the original benchmark counts.
+
 ```
 (1 + lam dt) P+ = 2 P - (1 - lam dt) P- - dt^2 r(x)^2 A P ,   A = Omega^2 - v^2 Delta_graph
 ```
