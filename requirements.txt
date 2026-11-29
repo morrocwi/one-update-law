@@ -1,3 +1,2 @@
-numpy>=2.0
-scipy>=1.13
-# tested with numpy 2.4.6, scipy 1.17.1
+numpy==2.4.6
+scipy==1.17.1
