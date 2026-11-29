@@ -1,0 +1,39 @@
+damping     done (1s)
+chain       done (1s)
+ring        done (1s)
+dispersion  done (8s)
+trap_all    done (17s)
+tick        done (18s)
+telegraph   done (18s)
+mode_sum    done (36s)
+
+case                                                    reference                              err dt err dt/2 err dt/4 order  bound  result
+damping under (lam=0.5), abs                            closed form and solve_ivp             6.1e-07  1.5e-07  3.9e-08  1.99  1e-05  PASS
+damping critical (lam=1.0), abs                         closed form and solve_ivp             7.6e-07  1.9e-07  4.7e-08  2.00  1e-05  PASS
+damping over (lam=2.0), abs                             closed form and solve_ivp             8.8e-07  2.2e-07  5.5e-08  2.00  1e-05  PASS
+chain of 5, eigenfrequencies                            eigh (same K, M)                      2.3e-03  5.6e-04  1.4e-04  2.00  1e-03  PASS
+damped ring N=64, full field                            solve_ivp (same operator)             6.0e-04  1.5e-04  3.8e-05  2.00  1e-03  PASS
+lattice dispersion N=64, a=1.0                          eigvalsh (same operator)              8.5e-03  2.1e-03  5.2e-04  2.01  1e-03  PASS
+lattice dispersion N=128, a=0.5                         eigvalsh (same operator)              7.2e-03  1.8e-03  4.4e-04  2.01  1e-03  PASS
+low-k limit k/m=0.31                                    k^2/2m (w-m)                          2.3e-02  2.3e-02  2.3e-02   nan      -  measured gap (reported, not a pass/fail test)
+low-k limit k/m=0.92                                    k^2/2m (w-m)                          1.5e-01  1.5e-01  1.5e-01   nan      -  measured gap (reported, not a pass/fail test)
+high-k limit k/m=9.2                                    v k                                   1.6e-02  1.6e-02  1.6e-02   nan      -  measured gap (reported, not a pass/fail test)
+trap w/m=0.05, start x=3, nm=8, 7 levels found          eigh_tridiagonal (same operator)      7.3e-04  1.8e-04  4.5e-05  2.00  2e-03  PASS
+trap w/m=0.05, levels found by nm=8                     eigh_tridiagonal (Schroedinger form)  9.2e-02  9.3e-02  9.3e-02   nan      -  measured gap (reported, not a pass/fail test)
+trap w/m=0.05, start x=3, nm=6, 4 levels found          eigh_tridiagonal (same operator)      7.3e-04  1.8e-04  4.5e-05  2.00  2e-03  PASS
+trap w/m=0.05, start x=3, nm=5, 3 levels found          eigh_tridiagonal (same operator)      7.3e-04  1.8e-04  4.5e-05  2.00  2e-03  PASS
+trap w/m=0.05, start x=0 (wide), nm=8, 4 levels found   eigh_tridiagonal (same operator)      7.3e-04  1.8e-04  4.4e-05  2.02  2e-03  PASS
+trap w/m=0.05, start x=0 (wide), nm=6, 3 levels found   eigh_tridiagonal (same operator)      7.1e-04  1.7e-04  3.2e-05  2.40  2e-03  FAIL (extractor: nm too small for the excited levels; not the update law)
+trap w/m=0.05, start x=0 (wide), nm=5, 2 levels found   eigh_tridiagonal (same operator)          inf      inf      inf   nan  2e-03  FAIL (extractor: nm too small for the excited levels; not the update law)
+trap w/m=0.2, start x=3, nm=8, 7 levels found           eigh_tridiagonal (same operator)      2.3e-04  5.7e-05  1.4e-05  2.00  2e-03  PASS
+trap w/m=0.2, levels found by nm=8                      eigh_tridiagonal (Schroedinger form)  1.7e-01  1.7e-01  1.7e-01   nan      -  measured gap (reported, not a pass/fail test)
+tick r=1+gx, g=0.01, x0=5.0                             flat solution x r(x0)                 1.7e-03  1.7e-03  1.7e-03   nan      -  measured gap (reported, not a pass/fail test)
+tick r=1+gx, g=0.03, x0=5.0                             flat solution x r(x0)                 1.3e-02  1.3e-02  1.3e-02   nan      -  measured gap (reported, not a pass/fail test)
+telegraph lam=0.001                                     exact per-mode solution               5.1e-05  1.3e-05  3.2e-06  2.00  1e-03  PASS
+telegraph lam=0.001                                     scipy.fft wave solution               1.6e-03  1.6e-03  1.6e-03   nan      -  measured gap (reported, not a pass/fail test)
+telegraph lam=300                                       exact per-mode solution               5.6e-05  1.4e-05  3.5e-06  2.00  1e-03  PASS
+telegraph lam=300                                       scipy.fft heat solution               1.6e-05  3.4e-05  4.4e-05   nan      -  measured gap (reported, not a pass/fail test)
+sum of lattice mode frequencies N=64, m=0               closed sum (same lattice)             4.5e-03  1.1e-03  2.8e-04  2.00  1e-02  PASS
+sum of lattice mode frequencies N=64, m=1               closed sum (same lattice)             5.7e-03  1.4e-03  3.5e-04  2.00  1e-02  PASS
+
+16/18 PASS, 2 FAIL (order-2 rows); 9 gaps reported; 36s
